@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<title>Spaceman Academy — CSIR NET Mock Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07090f;--bg2:#0d1018;--bg3:#141820;--bg4:#1c2232;
+  --blue:#1428A0;--blue2:#1a32c0;--blue3:#4a5aff;
+  --amber:#f59e0b;--red:#ef4444;--green:#22c55e;
+  --muted:#8892a4;--text:#fff;--text2:#e8e9ff;--text3:#b0b8cc;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+  --font:"Plus Jakarta Sans",sans-serif;
+  --mono:"JetBrains Mono",monospace;
+  --logo:"Nunito",sans-serif;
+  --r:10px;--rl:16px;
+}
+/* PROTECTION */
+*{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+body::after{content:"SPACEMAN ACADEMY — CONFIDENTIAL — " attr(data-student) " — SPACEMAN ACADEMY — CONFIDENTIAL — " attr(data-student) " — SPACEMAN ACADEMY — CONFIDENTIAL";position:fixed;inset:0;z-index:99998;pointer-events:none;color:rgba(255,255,255,0.022);font-family:var(--font);font-size:14px;font-weight:700;letter-spacing:2px;line-height:3.8;padding:24px;overflow:hidden;transform:rotate(-25deg) scale(2.2);transform-origin:center;white-space:pre-wrap;word-break:break-all}
+.wm-overlay{position:fixed;inset:0;z-index:99997;pointer-events:none;display:flex;flex-direction:column;justify-content:space-around;overflow:hidden;opacity:0.018}
+.wm-row{display:flex;gap:80px;white-space:nowrap;font-family:var(--logo);font-weight:900;font-size:16px;color:#fff;letter-spacing:4px;padding:0 20px}
+.wm-row:nth-child(even){margin-left:-120px}
+@media print{body *{visibility:hidden!important}body::before{content:"This content is confidential. Printing is not permitted.";visibility:visible!important;position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:24px;color:#000;background:#fff;z-index:99999}}
+/* BASE */
+html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.6;overflow-x:hidden}
+button{font-family:var(--font);cursor:pointer;border:none;outline:none}
+input{-webkit-user-select:text;user-select:text;font-family:var(--font);outline:none}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:4px}
+/* LOGO */
+.logo{display:flex;flex-direction:column;align-items:center;line-height:1.1}
+.logo .l1{font-family:var(--logo);font-weight:900;color:#fff;letter-spacing:0.12em;text-transform:uppercase}
+.logo .l2{font-family:var(--font);font-weight:700;color:rgba(255,255,255,0.75);letter-spacing:0.38em;text-transform:uppercase}
+.logo.reg .l1{font-size:38px}
+.logo.reg .l2{font-size:11.2px;margin-top:6px;letter-spacing:0.41em}
+.logo.top .l1{font-size:16px}
+.logo.top .l2{font-size:4.9px;margin-top:2px;letter-spacing:0.41em}
+.logo.res .l1{font-size:28px}
+.logo.res .l2{font-size:8.4px;margin-top:4px;letter-spacing:0.41em}
+/* MATCH TABLE */
+.mtable{border:1px solid var(--border2);border-radius:10px;overflow:hidden;margin-top:2px;width:100%}
+.mtable-hdr{display:grid;grid-template-columns:1fr 1fr;background:rgba(20,40,160,0.18)}
+.mtable-h{padding:10px 18px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;border-bottom:1px solid var(--border2)}
+.mtable-h:first-child{color:var(--blue3)}
+.mtable-h:last-child{color:var(--text3);border-left:1px solid var(--border2)}
+.mtable-row{display:grid;grid-template-columns:1fr 1fr}
+.mtable-row:not(:last-child){border-bottom:1px solid var(--border)}
+.mtable-row:nth-child(odd) .mtable-c{background:var(--bg3)}
+.mtable-row:nth-child(even) .mtable-c{background:var(--bg2)}
+.mtable-c{padding:12px 18px;font-size:14.5px;color:var(--text);line-height:1.55}
+.mtable-c:last-child{border-left:1px solid var(--border2)}
+.mtable-key{font-weight:700;color:var(--blue3);margin-right:6px}
+.mtable-c:last-child .mtable-key{color:var(--text3)}
+/* STATEMENT BOX */
+.sbox{background:var(--bg3);border:1px solid var(--border2);border-radius:10px;overflow:hidden;margin-top:14px}
+.sbox-row{display:flex;gap:10px;padding:11px 16px;font-size:14.5px;color:var(--text2);line-height:1.6}
+.sbox-row:not(:last-child){border-bottom:1px solid var(--border)}
+.sbox-row:nth-child(even){background:rgba(255,255,255,0.025)}
+.sbox-key{flex-shrink:0;font-weight:700;color:var(--blue3);min-width:26px}
+/* SCREENS */
+.screen{display:none;min-height:100vh}
+.screen.active{display:flex}
+/* LOCKED */
+#scr-locked{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:20px;padding:40px}
+#scr-locked h2{font-size:22px;color:var(--red);font-weight:700}
+#scr-locked p{color:var(--text3);max-width:380px;font-size:14px}
+/* REG */
+#scr-reg{flex-direction:column;align-items:center;justify-content:center;padding:20px;background:radial-gradient(ellipse at 50% 0%,rgba(20,40,160,0.2) 0%,transparent 60%)}
+.reg-card{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--rl);padding:40px 32px;width:100%;max-width:440px}
+.reg-logo-wrap{display:flex;justify-content:center;margin-bottom:28px;background:transparent}
+.reg-divider{height:1px;background:var(--border);margin:0 0 22px}
+.reg-head{font-size:18px;font-weight:700;text-align:center;margin-bottom:4px}
+.reg-sub{font-size:13px;color:var(--text3);text-align:center;margin-bottom:24px}
+.err{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);border-radius:8px;padding:10px 13px;font-size:13px;color:var(--red);margin-bottom:14px;display:none}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:7px}
+.field input{width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);color:var(--text);font-size:15px;padding:12px 14px;transition:border-color .2s;-webkit-user-select:text;user-select:text}
+.field input:focus{border-color:var(--blue)}
+.btn-p{width:100%;background:var(--blue);color:#fff;font-size:15px;font-weight:700;padding:14px;border-radius:var(--r)}
+.rules{margin-top:22px;border-top:1px solid var(--border);padding-top:18px}
+.rules-t{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:10px;font-weight:700}
+.rules ul{list-style:none;display:flex;flex-direction:column;gap:5px}
+.rules li{font-size:13px;color:var(--text3);display:flex;gap:8px}
+.rules li::before{content:"›";color:var(--blue);font-weight:700;flex-shrink:0}
+/* TEST */
+#scr-test{flex-direction:column;height:100vh;overflow:hidden}
+@media(max-width:700px){#scr-test{height:auto;min-height:100svh;overflow:visible}}
+/* TOPBAR */
+.topbar{height:52px;background:var(--bg2);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 16px;gap:12px;flex-shrink:0;z-index:50;position:relative}
+.tb-logo{flex-shrink:0;background:transparent}
+.sec-tabs{display:flex;gap:4px;position:absolute;left:50%;transform:translateX(-50%)}
+.tab{background:transparent;border:1px solid var(--border2);color:var(--text3);font-size:12px;font-weight:700;padding:6px 14px;border-radius:6px;cursor:pointer;white-space:nowrap;transition:all .15s}
+.tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.topbar-r{display:flex;align-items:center;gap:8px;margin-left:auto}
+.warn-b{font-size:11px;color:var(--amber);background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);border-radius:5px;padding:3px 9px;display:none;white-space:nowrap}
+.timer{font-family:var(--mono);font-size:18px;font-weight:600;background:var(--bg3);border:1px solid var(--border2);border-radius:7px;padding:5px 12px;min-width:82px;text-align:center}
+.timer.red{color:var(--red);border-color:rgba(239,68,68,.4);animation:blink 1s infinite}
+@keyframes blink{0%,100%{background:var(--bg3)}50%{background:rgba(239,68,68,.1)}}
+/* TEST BODY */
+.test-body{display:flex;flex:1;overflow:hidden}
+@media(max-width:700px){.test-body{flex-direction:column;overflow:visible}}
+/* Q AREA */
+.q-area{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+@media(max-width:700px){.q-area{overflow:visible}}
+.q-scroll{flex:1;overflow-y:auto;padding:20px 20px 10px}
+@media(max-width:700px){.q-scroll{overflow:visible;padding:14px 14px 8px}}
+/* Q META */
+.q-meta{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.q-num{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--blue3);background:rgba(26,40,200,.12);border:1px solid rgba(26,40,200,.25);padding:4px 10px;border-radius:5px}
+.q-topic{font-size:11px;color:var(--muted);background:var(--bg3);border:1px solid var(--border);padding:4px 9px;border-radius:5px;text-transform:uppercase;letter-spacing:.8px}
+.q-mark{font-size:11px;color:var(--green);background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.2);padding:4px 9px;border-radius:5px;margin-left:auto}
+/* Q BLOCK */
+.q-block{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--rl);padding:20px 22px}
+.q-inline-num{font-family:var(--mono);font-size:11px;color:var(--blue3);margin-bottom:12px;font-weight:600}
+.q-statement{font-size:15.5px;font-weight:600;line-height:1.85;color:var(--text);margin-bottom:0}
+@media(max-width:700px){.q-statement{font-size:15px}}
+.q-divider{height:1px;background:var(--border2);margin:16px 0}
+/* OPTIONS */
+.opt-list{display:flex;flex-direction:column;gap:0}
+.opt-item{display:flex;align-items:flex-start;padding:9px 10px;border-radius:8px;cursor:pointer;transition:background .1s;gap:0}
+.opt-item:hover{background:rgba(255,255,255,0.04)}
+.opt-item.sel{background:rgba(20,40,160,0.15)}
+.opt-item.sel .let{color:var(--blue3)}
+.opt-item.sel .txt{color:#fff;font-weight:500}
+.let{font-size:15px;font-weight:700;color:var(--text3);min-width:32px;flex-shrink:0;line-height:1.7}
+.txt{font-size:15px;color:var(--text2);line-height:1.7;flex:1}
+@media(max-width:700px){.txt{font-size:14.5px}}
+/* BOTTOM BAR */
+.q-bot{height:56px;background:var(--bg2);border-top:1px solid var(--border);display:flex;align-items:center;padding:0 16px;gap:8px;flex-shrink:0}
+@media(max-width:700px){.q-bot{height:auto;padding:10px 12px;flex-wrap:wrap;position:sticky;bottom:0;z-index:40}.sp{display:none}.btn-s,.btn-a,.btn-nav{flex:1;text-align:center}}
+.btn-s{background:transparent;border:1px solid var(--border2);color:var(--text3);font-size:12px;font-weight:600;padding:8px 13px;border-radius:7px;white-space:nowrap}
+.btn-a{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);color:var(--amber);font-size:12px;font-weight:600;padding:8px 13px;border-radius:7px;white-space:nowrap}
+.sp{flex:1}
+.btn-nav{background:var(--bg3);border:1px solid var(--border2);color:var(--text);font-size:12px;font-weight:700;padding:8px 18px;border-radius:7px;white-space:nowrap}
+.btn-nav.go{background:var(--blue);border-color:var(--blue);color:#fff}
+/* SIDEBAR */
+.sidebar{width:230px;min-width:230px;background:var(--bg2);border-left:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
+@media(max-width:700px){.sidebar{display:none}}
+.sb-top{padding:12px 14px;border-bottom:1px solid var(--border)}
+.sb-name{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-code{font-size:11px;color:var(--muted);margin-top:2px}
+.sb-leg{padding:8px 12px;border-bottom:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.leg{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--text3)}
+.dot{width:9px;height:9px;border-radius:2px;flex-shrink:0}
+.d-nv{background:var(--bg4)}.d-an{background:var(--blue)}.d-mk{background:var(--amber)}.d-sk{background:var(--red)}
+.sb-pal{flex:1;overflow-y:auto;padding:10px 12px}
+.pt{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:7px;margin-top:3px}
+.pg{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:12px}
+.pb{aspect-ratio:1;border-radius:5px;font-size:11px;font-weight:700;border:1.5px solid var(--border2);cursor:pointer;font-family:var(--mono);transition:all .1s;background:var(--bg4);color:var(--text3)}
+.pb.an{background:rgba(20,40,160,.2);color:var(--blue3);border-color:rgba(20,40,160,.4)}
+.pb.mk{background:rgba(245,158,11,.15);color:var(--amber);border-color:rgba(245,158,11,.35)}
+.pb.sk{background:rgba(239,68,68,.12);color:var(--red);border-color:rgba(239,68,68,.3)}
+.pb.cur{box-shadow:0 0 0 2px #fff}
+.sb-foot{padding:11px 12px;border-top:1px solid var(--border)}
+.sb-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-bottom:9px}
+.sm{background:var(--bg3);border-radius:6px;padding:6px;text-align:center}
+.sm-v{font-family:var(--mono);font-size:14px;font-weight:600}
+.sm-l{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.btn-sub{width:100%;background:var(--blue);color:#fff;font-size:13px;font-weight:700;padding:11px;border-radius:var(--r)}
+/* MODALS */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:9999;padding:16px}
+.ov.show{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--rl);padding:28px 24px;max-width:440px;width:100%;text-align:center}
+.modal .mi{font-size:40px;margin-bottom:10px}
+.modal h3{font-size:18px;font-weight:700;margin-bottom:8px}
+.modal p{font-size:13px;color:var(--text3);line-height:1.65;margin-bottom:20px}
+.modal-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.mc{background:var(--bg3);border:1px solid var(--border2);color:var(--text);font-size:13px;font-weight:600;padding:10px 20px;border-radius:7px}
+.mok{background:var(--blue);color:#fff;font-size:13px;font-weight:700;padding:10px 22px;border-radius:7px}
+/* RESULTS */
+#scr-results{flex-direction:column;align-items:center;padding:28px 16px;overflow-y:auto}
+.rw{width:100%;max-width:820px;display:flex;flex-direction:column;gap:14px}
+.r-hdr{text-align:center;padding-bottom:16px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;align-items:center;gap:0;background:transparent}
+.r-hdr p{font-size:12px;color:var(--muted);margin-top:8px}
+.sh{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--rl);padding:24px;text-align:center}
+.sc{font-family:var(--mono);font-size:58px;font-weight:600;line-height:1;background:linear-gradient(135deg,#fff,var(--blue3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+@media(max-width:480px){.sc{font-size:44px}}
+.sc-d{font-size:22px;color:var(--muted)}
+.sc-p{font-size:16px;color:var(--text3);margin-top:4px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:7px 18px;border-radius:999px;font-size:13px;font-weight:700;margin-top:12px}
+.b-jrf{background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.4);color:var(--amber)}
+.b-ls{background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.3);color:var(--green)}
+.b-push{background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.3);color:#a78bfa}
+.sc-meta{display:flex;justify-content:center;gap:16px;margin-top:16px;flex-wrap:wrap}
+.smi{display:flex;flex-direction:column;align-items:center;gap:2px}
+.smi-v{font-family:var(--mono);font-size:20px;font-weight:600}
+.smi-l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}
+.rc{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--rl);padding:20px}
+.rc h3{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:14px}
+.rt{width:100%;border-collapse:collapse}
+.rt th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);padding:7px 10px;border-bottom:1px solid var(--border)}
+.rt td{padding:10px;border-bottom:1px solid var(--border);font-size:13px}
+.rt tr:last-child td{border-bottom:none}
+.ct-track{height:16px;background:var(--bg3);border-radius:999px;position:relative;margin:16px 0 28px}
+.ct-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#1428a0,var(--blue3));transition:width .8s ease}
+.ct-mark{position:absolute;top:-3px;bottom:-3px;width:2px;border-radius:2px}
+.ct-lbl{position:absolute;top:-20px;font-size:10px;font-weight:600;white-space:nowrap;transform:translateX(-50%)}
+/* EXPLANATION ACCORDION */
+.exp-q{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r);margin-bottom:8px;overflow:hidden}
+.exp-head{padding:12px 16px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:background .1s}
+.exp-head:hover{background:var(--bg3)}
+.exp-qn{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--blue3);background:rgba(26,40,200,.12);border:1px solid rgba(26,40,200,.25);padding:3px 8px;border-radius:4px;flex-shrink:0}
+.exp-qt{font-size:13px;color:var(--text3);flex:1;line-height:1.45}
+.exp-badge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:4px;flex-shrink:0;white-space:nowrap}
+.exp-badge.ok{background:rgba(34,197,94,.12);color:var(--green);border:1px solid rgba(34,197,94,.25)}
+.exp-badge.wr{background:rgba(239,68,68,.12);color:var(--red);border:1px solid rgba(239,68,68,.25)}
+.exp-badge.sk{background:rgba(136,146,164,.12);color:var(--muted);border:1px solid rgba(136,146,164,.25)}
+.exp-body{display:none;padding:14px 16px;border-top:1px solid var(--border);background:var(--bg3)}
+.exp-body.open{display:block}
+.exp-ans{font-size:13px;font-weight:700;color:var(--green);margin-bottom:8px}
+.exp-txt{font-size:13px;color:var(--text3);line-height:1.7}
+</style>
+</head>
+<body>
+
+<div class="wm-overlay" id="wm-overlay" aria-hidden="true"></div>
+
+<!-- LOCKED -->
+<div id="scr-locked" class="screen">
+  <p style="font-size:52px">&#128274;</p>
+  <h2>Test Already Submitted</h2>
+  <p>This device has already submitted the test. Re-entry is not permitted. Contact your instructor if this is an error.</p>
+</div>
+
+<!-- REGISTRATION -->
+<div id="scr-reg" class="screen">
+  <div class="reg-card">
+    <div class="reg-logo-wrap">
+      <div class="logo reg"><div class="l1">SPACEMAN</div><div class="l2">Academy for Life Sciences</div></div>
+    </div>
+    <div class="reg-divider"></div>
+    <div class="reg-head">CSIR NET Mock Test</div>
+    <div class="reg-sub">Cell Signalling &nbsp;&middot;&nbsp; 40 Questions &nbsp;&middot;&nbsp; 75 Minutes</div>
+    <div id="reg-err" class="err"></div>
+    <div class="field"><label>Full Name</label><input id="reg-name" type="text" placeholder="Enter your full name" autocomplete="off" autocapitalize="words" autocorrect="off"></div>
+    <div class="field"><label>Test Code</label><input id="reg-code" type="text" placeholder="Enter test code" autocomplete="off" autocapitalize="characters" autocorrect="off"></div>
+    <button class="btn-p" onclick="startTest()">Begin Test &rarr;</button>
+    <div class="rules">
+      <div class="rules-t">Instructions</div>
+      <ul>
+        <li>75 minutes &middot; 40 Questions &middot; Max Score: 200</li>
+        <li>Part B (Q1&ndash;20): +2 correct / &minus;0.5 wrong</li>
+        <li>Part C (Q21&ndash;40): +4 correct / &minus;1 wrong</li>
+        <li>Questions are shuffled &mdash; different order per student</li>
+        <li>Tab switches are recorded and warned &mdash; 2nd violation auto-submits</li>
+        <li>Fullscreen required &mdash; exit fullscreen triggers warning</li>
+        <li>Submit once only &mdash; no retakes allowed</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- TEST -->
+<div id="scr-test" class="screen">
+  <div class="topbar">
+    <div class="tb-logo">
+      <div class="logo top"><div class="l1">SPACEMAN</div><div class="l2">Academy for Life Sciences</div></div>
+    </div>
+    <div class="sec-tabs">
+      <button class="tab" onclick="switchSec('B')">Part B (Q1&ndash;20)</button>
+      <button class="tab" onclick="switchSec('C')">Part C (Q21&ndash;40)</button>
+    </div>
+    <div class="topbar-r">
+      <div class="warn-b" id="warn-b">&#9888; 0</div>
+      <div class="timer" id="timer">01:15:00</div>
+    </div>
+  </div>
+  <div class="test-body">
+    <div class="q-area">
+      <div class="q-scroll">
+        <div class="q-meta">
+          <div class="q-num" id="qnum">Q1 of 20</div>
+          <div class="q-topic" id="qtopic">&ndash;</div>
+          <div class="q-mark" id="qmark">+2 / &minus;0.5</div>
+        </div>
+        <div class="q-block">
+          <div class="q-inline-num" id="q-inline-num"></div>
+          <div id="q-statement"></div>
+          <div class="q-divider"></div>
+          <div class="opt-list" id="opt-list"></div>
+        </div>
+      </div>
+      <div class="q-bot">
+        <button class="btn-s" onclick="clearR()">Clear</button>
+        <button class="btn-a" onclick="markR()">&#9733; Mark for Review</button>
+        <div class="sp"></div>
+        <button class="btn-nav" onclick="nav(-1)">&larr; Previous</button>
+        <button class="btn-nav go" onclick="nav(1)">Next &rarr;</button>
+      </div>
+    </div>
+    <div class="sidebar">
+      <div class="sb-top">
+        <div class="sb-name" id="sb-name">&ndash;</div>
+        <div class="sb-code" id="sb-code">&ndash;</div>
+      </div>
+      <div class="sb-leg">
+        <div class="leg"><div class="dot d-nv"></div>Not visited</div>
+        <div class="leg"><div class="dot d-an"></div>Answered</div>
+        <div class="leg"><div class="dot d-mk"></div>Marked</div>
+        <div class="leg"><div class="dot d-sk"></div>Skipped</div>
+      </div>
+      <div class="sb-pal" id="pal"></div>
+      <div class="sb-foot">
+        <div class="sb-stats">
+          <div class="sm"><div class="sm-v" style="color:var(--green)" id="st-a">0</div><div class="sm-l">Answered</div></div>
+          <div class="sm"><div class="sm-v" style="color:var(--amber)" id="st-m">0</div><div class="sm-l">Marked</div></div>
+          <div class="sm"><div class="sm-v" style="color:var(--muted)" id="st-u">40</div><div class="sm-l">Left</div></div>
+        </div>
+        <button class="btn-sub" onclick="confirmSub()">Submit Test</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id="scr-results" class="screen">
+  <div class="rw">
+    <div class="r-hdr">
+      <div class="logo res" style="background:transparent"><div class="l1">SPACEMAN</div><div class="l2">Academy for Life Sciences</div></div>
+      <p>CSIR NET Cell Signalling Mock Test &mdash; Result Card</p>
+    </div>
+    <div class="sh">
+      <div><span class="sc" id="r-sc">0</span><span class="sc-d">/200</span></div>
+      <div class="sc-p" id="r-pct">0%</div>
+      <div id="r-badge"></div>
+      <div class="sc-meta">
+        <div class="smi"><div class="smi-v" style="color:var(--green)" id="r-c">0</div><div class="smi-l">Correct</div></div>
+        <div class="smi"><div class="smi-v" style="color:var(--red)" id="r-w">0</div><div class="smi-l">Wrong</div></div>
+        <div class="smi"><div class="smi-v" style="color:var(--muted)" id="r-u">0</div><div class="smi-l">Unattempted</div></div>
+        <div class="smi"><div class="smi-v" style="color:var(--text3)" id="r-t">&ndash;</div><div class="smi-l">Time</div></div>
+      </div>
+    </div>
+    <div class="rc">
+      <h3>Section-wise Performance</h3>
+      <table class="rt"><thead><tr><th>Section</th><th>Qs</th><th>Correct</th><th>Wrong</th><th>Unattempted</th><th>Score</th></tr></thead>
+      <tbody id="r-sec"></tbody></table>
+    </div>
+    <div class="rc">
+      <h3>Topic-wise Breakdown</h3>
+      <table class="rt"><thead><tr><th>Topic</th><th>Attempted</th><th>Correct</th><th>Accuracy</th></tr></thead>
+      <tbody id="r-top"></tbody></table>
+    </div>
+    <div class="rc">
+      <h3>Score vs Cutoff</h3>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px"><span>0</span><span>100</span><span>200</span></div>
+      <div class="ct-track">
+        <div class="ct-fill" id="ct-fill" style="width:0%"></div>
+        <div class="ct-mark" style="left:53.5%;background:var(--green)"><div class="ct-lbl" style="color:var(--green)">LS 107</div></div>
+        <div class="ct-mark" style="left:60.5%;background:var(--amber)"><div class="ct-lbl" style="color:var(--amber)">JRF 121</div></div>
+      </div>
+      <div id="r-cut" style="font-size:13px;color:var(--text3);text-align:center"></div>
+    </div>
+    <div class="rc">
+      <h3>Question-wise Review &mdash; tap any row to see explanation</h3>
+      <div id="exp-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODALS -->
+<div class="ov" id="ov-sub">
+  <div class="modal"><div class="mi">&#128203;</div><h3>Submit Test?</h3>
+  <p id="sub-txt">Once submitted this cannot be retaken.</p>
+  <div class="modal-btns"><button class="mc" onclick="closeOv('ov-sub')">Go Back</button><button class="mok" onclick="doSubmit()">Yes, Submit</button></div></div>
+</div>
+<div class="ov" id="ov-warn">
+  <div class="modal"><div class="mi">&#9888;&#65039;</div><h3 id="wt">Violation Detected</h3>
+  <p id="wp">Tab switch recorded.</p>
+  <div class="modal-btns"><button class="mok" onclick="closeOv('ov-warn')">Continue Test</button></div></div>
+</div>
+<div class="ov" id="ov-fs">
+  <div class="modal"><div class="mi">&#128444;</div><h3>Fullscreen Required</h3>
+  <p>Please return to fullscreen to continue your test.</p>
+  <div class="modal-btns"><button class="mok" onclick="enterFS()">Return to Fullscreen</button></div></div>
+</div>
+<div class="ov" id="ov-end">
+  <div class="modal"><div class="mi">&#9200;</div><h3>Time Up!</h3>
+  <p>Your 75 minutes are over. Test submitted automatically.</p>
+  <div class="modal-btns"><button class="mok" onclick="closeOv('ov-end');doFinalSubmit()">View Results</button></div></div>
+</div>
+
+<script>
+const GSHEET_URL="https://script.google.com/macros/s/AKfycbyCML4t8j5B3ao1PbtX42x-Q4ZBY_GWSfCiT-U-of6JpGus5qZnkbAUJX1GKxTeqgOU/exec";
+const VALID_CODES=["CSIRNET2025","CSIRNET2026","SIGNAL2026","JP2026"];
+const DUR=75*60;
+
+const QS=[
+{id:1,s:"B",t:"GPCR",q:"1. Thyroxin releasing hormone (TRH) receptor belongs to which receptor family?",o:["Nuclear receptor family","Receptor tyrosine kinase family","G-protein coupled receptor family","Guanylate cyclase receptor family"],a:"C",e:"TRH is a peptide hormone and cannot cross the plasma membrane. Its receptor is a classic Gq-coupled GPCR with 7 transmembrane helices. Activation triggers PLC→IP3+DAG→Ca2+ release→TSH secretion. Nuclear receptors bind lipid-soluble hormones; RTKs bind growth factors; guanylate cyclase receptors bind ANP/NO."},
+{id:2,s:"B",t:"GPCR",q:"2. G-protein coupled receptors (GPCR) consist of three protein subunits alpha, beta and gamma. In unstimulated state, alpha subunit is GDP-bound and GPCR is inactive. When GPCR gets activated, it acts as a GEF and induces alpha-subunit to release GDP and allow GTP to bind. To regulate G-protein activity by regulating GDP/GTP concentration, alpha subunit acts as:",o:["GTPase","GDP kinase","cGMP-specific phosphodiesterase","cAMP-specific phosphodiesterase"],a:"A",e:"The alpha subunit has intrinsic GTPase activity — it hydrolyzes GTP to GDP, which inactivates itself. This is the self-OFF switch of GPCR signalling. RAS works the same way."},
+{id:3,s:"B",t:"GPCR",q:"3. Which one of the following events NEVER activates the G-protein coupled receptor for sequestering Ca2+ release?",o:["Interaction of bindin to sperm receptors","Activation of Frizzled by Wnt","Cortical reaction blocking polyspermy","DNA synthesis and nuclear envelope breakdown"],a:"B",e:"Frizzled IS a 7-TM receptor, but canonical Wnt/Frizzled signalling works through Dishevelled→beta-catenin pathway — not GPCR-mediated Ca2+ release. Options A, C, D all involve the Ca2+ wave at fertilization in sea urchin."},
+{id:4,s:"B",t:"GPCR",q:"4. Which one of the following statements regarding GPCRs is INCORRECT?",o:["GPCRs have a common structure of seven membrane-spanning alpha-helices","GPCRs are coupled to trimeric G proteins with alpha, beta and gamma subunits","The Galpha subunit alternates between active GTP-bound and inactive GDP-bound states","The active Galpha binds back to beta-gamma to activate membrane-bound effectors"],a:"D",e:"Option D is WRONG. When Galpha-GTP forms, it DISSOCIATES from beta-gamma — both then independently activate their own effectors. Galpha-GTP does NOT re-bind beta-gamma."},
+{id:5,s:"B",t:"GPCR",q:"5. Which one of the following is NOT a G-protein coupled receptor?",o:["Epinephrine receptor","Transferrin receptor","Glucagon receptor","Thyroid stimulating hormone receptor"],a:"B",e:"Transferrin receptor is a Type II transmembrane glycoprotein that mediates endocytic uptake of iron-loaded transferrin via clathrin-coated vesicles. It has NO 7-TM structure and NO G-protein coupling."},
+{id:6,s:"B",t:"GPCR",q:"6. Which adrenoceptor decreases cAMP in the post-synaptic target after stimulation with norepinephrine?",o:["alpha-1","alpha-2","beta-1","beta-2"],a:"B",e:"Alpha-2 adrenoceptor couples to Gi (inhibitory G-protein). Gi inhibits adenylyl cyclase → cAMP falls. Alpha-1 couples to Gq (raises Ca2+). Beta-1 and beta-2 couple to Gs (raise cAMP)."},
+{id:7,s:"B",t:"GPCR",q:"7. Which statement truly reflects the function of phospholipase C-beta (PLC-beta)?",o:["PLC-beta converts PI(3,4,5)P3 to PI(4,5)P2","PLC-beta converts PI(4)P to PI(4,5)P2","PLC-beta converts PI(4,5)P2 to diacylglycerol and IP3","PLC-beta converts PI(5)P to PI(4,5)P2"],a:"C",e:"PLC-beta (activated by Gq-alpha) cleaves PI(4,5)P2 → DAG + IP3. IP3 is water-soluble and releases Ca2+ from ER. DAG activates PKC. Option A is the PTEN reaction."},
+{id:8,s:"B",t:"GPCR",q:"8. Which one of the following signalling molecules is NOT a protein or a peptide?",o:["Transforming growth factor alpha (TGF-alpha)","Erythropoietin","Granulocyte colony stimulating factor","Epinephrine"],a:"D",e:"Epinephrine (adrenaline) is a catecholamine — a small organic molecule derived from tyrosine. It is NOT a protein or peptide. TGF-alpha, Erythropoietin, and G-CSF are all proteins."},
+{id:9,s:"B",t:"GPCR",q:"9. Which combination correctly matches alpha-2 adrenoceptor with its G-protein and effect on cAMP?",o:["Gs protein — increases cAMP","Gi protein — decreases cAMP","Gq protein — increases DAG and IP3","G12 protein — activates Rho GTPase"],a:"B",e:"Alpha-2 adrenoceptor → Gi → inhibits adenylyl cyclase → cAMP decreases. Gs raises cAMP (beta receptors). Gq raises DAG/IP3 (alpha-1). G12 activates Rho."},
+{id:10,s:"B",t:"RTK",q:"10. Which statement about receptor tyrosine kinases (RTKs) is INCORRECT?",o:["All RTKs are transmembrane proteins with extracellular ligand-binding domain and cytosolic domain","Ligand binding causes most RTKs to dimerize","A separate cytosolic tyrosine kinase phosphorylates tyrosine residues in the cytosolic domain of the dimer","SH2 domain-containing proteins bind to phosphotyrosine residues and relay the signal"],a:"C",e:"Option C is WRONG. RTKs have INTRINSIC tyrosine kinase activity — the kinase domain IS PART of the receptor itself. One monomer’s kinase domain phosphorylates the partner monomer (transautophosphorylation). A SEPARATE cytosolic kinase is the JAK-STAT mechanism, not RTK."},
+{id:11,s:"B",t:"RTK",q:"11. The cytoplasmic domain of the receptor for which protein does NOT function as a tyrosine kinase?",o:["Epidermal growth factor","Platelet derived growth factor","Insulin","Asialoglycoprotein"],a:"D",e:"Asialoglycoprotein receptor (ASGR) is a C-type lectin endocytic receptor on hepatocytes. It has NO tyrosine kinase domain — it functions in clearance, not signalling. EGF, PDGF, and insulin receptors are all classic RTKs."},
+{id:12,s:"B",t:"RTK",q:"12. Which is the correct pairing of ligands with their receptors?\n(i) FGF — (a) Patched; (ii) Hedgehog — (b) Frizzled; (iii) Wnt — (c) Receptor tyrosine kinase",o:["(i)-(c), (ii)-(a), (iii)-(b)","(i)-(a), (ii)-(c), (iii)-(b)","(i)-(b), (ii)-(c), (iii)-(a)","(i)-(c), (ii)-(b), (iii)-(a)"],a:"A",e:"FGF→FGFR (RTK). Hedgehog→Patched (which then releases Smoothened). Wnt→Frizzled (7-TM receptor) + LRP5/6. Common trap: confusing Patched (Hedgehog) with Frizzled (Wnt)."},
+{id:13,s:"B",t:"RTK",q:"13. The nicotinic acetylcholine receptor (nAChR) at the neuromuscular junction is classified as:",o:["A ligand-gated cation channel","A ligand-gated anion channel","A voltage-gated cation channel","A voltage-gated anion channel"],a:"A",e:"nAChR is a pentameric ligand-gated ion channel. Two ACh molecules must bind to open it. Na+ flows in, K+ flows out — net inward current → depolarization. It is CATION-selective and LIGAND-gated. Muscarinic ACh receptors are GPCRs."},
+{id:14,s:"B",t:"RTK",q:"14. A FRET biosensor with CFP and YFP fused to PKA N- and C-terminus shows strong emission at 530 nm upon cAMP addition. What FRET pair was used?",o:["GFP and RFP","CFP and YFP","YFP and RFP","RFP and CFP"],a:"B",e:"530 nm = YFP emission wavelength. So YFP is the ACCEPTOR. CFP emits ~476 nm, which overlaps with YFP excitation → CFP is the DONOR. cAMP → PKA conformational change → CFP and YFP within FRET distance → emission at 530 nm."},
+{id:15,s:"B",t:"RTK",q:"15. Match ligands (a-d) with receptor classes (1-4):\n(a) Serotonin; (b) Interferons; (c) Glycine; (d) Insulin\n1. GPCR; 2. Cytokine receptor/JAK-STAT; 3. Ligand-gated ion channel; 4. Intrinsic RTK",o:["(a)-1, (b)-2, (c)-3, (d)-4","(a)-2, (b)-3, (c)-4, (d)-1","(a)-3, (b)-4, (c)-1, (d)-2","(a)-4, (b)-1, (c)-2, (d)-3"],a:"A",e:"Serotonin → GPCR. Interferons → Type II cytokine receptors → JAK-STAT. Glycine → inhibitory Cl- ligand-gated channel. Insulin → Insulin receptor RTK."},
+{id:16,s:"B",t:"cAMP-PKA",q:"16. PKA is inhibited by siRNA in GPCR-expressing cells, reducing ABP and CREB transcription. When cAMP is then added, what is the most likely outcome?",o:["Increased transcription of ABP","Increased phosphorylation of CREB protein","No change in transcription level","Increased GTPase activity of Galpha subunit"],a:"B",e:"siRNA reduces PKA but does NOT eliminate it. Residual PKA is activated by added cAMP and directly phosphorylates CREB at Ser133. GTPase of Galpha is UPSTREAM of cAMP — adding cAMP downstream cannot affect it."},
+{id:17,s:"B",t:"cAMP-PKA",q:"17. Which statement about protein kinase A (PKA) is NOT correct?",o:["Inactive PKA is a tetramer of two regulatory (R) and two catalytic (C) subunits","Each R subunit blocks the active site of a C subunit","Each R subunit has two distinct cAMP binding sites; binding is cooperative","cAMP binding to R subunit strengthens R-C association, activating kinase activity"],a:"D",e:"Option D is the EXACT OPPOSITE of the truth. cAMP binding to R subunit causes DISSOCIATION of R from C — free C subunit is then active. cAMP is the key that UNLOCKS the cage."},
+{id:18,s:"B",t:"cAMP-PKA",q:"18. Regarding mutations in the cAMP-PKA-CREB pathway:\n(a) Loss of cAMP binding on PKA-R → gene expression inactivated.\n(b) Activating mutation in Gs GTP-domain → gene expression activated.\n(c) Mutation preventing R from binding C → gene expression activated.\n(d) Mutation in CREB's PKA phosphorylation site → gene expression activated.\nWhich statement is INCORRECT?",o:["Only (a)","(a) and (d)","Only (d)","(b) and (d)"],a:"C",e:"Only (d) is INCORRECT. Mutating the PKA phosphorylation site on CREB means CREB CANNOT be phosphorylated → CBP not recruited → gene expression INACTIVATED (not activated). Statements (a), (b), (c) are all correct."},
+{id:19,s:"B",t:"cAMP-PKA",q:"19. Regarding cAMP signalling in Dictyostelium discoideum:\n(a) Every amoeba can make, receive and relay cAMP during aggregation.\n(b) acb mutants develop normally but spores cannot germinate.\n(c) acg mutant spores germinate inside the sorus.\n(d) RegA is an extracellular phosphodiesterase.\n(e) cAMP is secreted continuously in nanomolar amounts.\nWhich are correct?",o:["(a) and (d)","(a) and (b)","(a) and (e)","(b) and (d)"],a:"B",e:"(a) CORRECT — all aggregating amoebae can make (ACA), receive (CAR1), and relay cAMP. (b) CORRECT — ACB is a spore adenylyl cyclase; acb mutants develop normally but spores are glassy and cannot germinate. (d) WRONG — RegA is INTRACELLULAR. (e) WRONG — cAMP is secreted in MICROMOLAR amounts as PULSES."},
+{id:20,s:"B",t:"cAMP-PKA",q:"20. Mutations in Dictyostelium adenylyl cyclase genes:\n1. aca-deficient cells can aggregate when given external cAMP pulses.\n2. acb-deficient cells form normal fruiting bodies and spores germinate normally.\n3. acg-deficient cells develop normally and spores germinate inside the spore head.\n4. acg-deficient spores germinate regardless of osmotic conditions.\nWhich are correct?",o:["1 and 4","1 only","1 and 2","3 and 4"],a:"C",e:"Statement 1: CORRECT — ACA needed for cAMP relay; external pulses rescue aggregation. Statement 2: CORRECT — ACB functions in spore germination competence; fruiting bodies form normally. Statement 3: WRONG — acg mutant spores germinate INSIDE the sorus (premature). Statement 4: WRONG — ACG is the osmosensing adenylyl cyclase."},
+{id:41,s:"C",t:"Wnt",q:"41. Planaria regeneration: Erk is high anteriorly, Wnt/beta-catenin high posteriorly, Notum (Wnt inhibitor) high anteriorly.\n(a) Notum knockdown — anterior blastema still forms a head.\n(b) Notum expressed at posterior end — two-headed Planaria forms.\n(c) Wnt pathway blocked — heads form at both ends.\n(d) High Erk inhibits head specification.\nWhich combination is correct?",o:["(a) and (c)","(b) and (c)","(c) and (d)","(a) and (d)"],a:"B",e:"(a) WRONG — Notum knockdown → Wnt spreads anteriorly → anterior adopts TAIL identity. (b) CORRECT — Notum at posterior inhibits Wnt → posterior adopts HEAD identity → two heads. (c) CORRECT — Block Wnt everywhere → both ends get LOW Wnt = head identity → two heads. (d) WRONG — High Erk at anterior PROMOTES head specification."},
+{id:42,s:"C",t:"RTK",q:"42. Three RTK constructs: A (functional kinase + 3 tyrosines), B (non-functional kinase + 3 tyrosines), C (functional kinase + no tyrosines). After radio-labelled ATP and ligand, which lane shows BOTH proteins radioactive?",o:["A expressed alone","B and C co-expressed","A and B co-expressed","A and C co-expressed"],a:"C",e:"A+B lane: A’s kinase phosphorylates B’s tyrosines (transphosphorylation) AND A auto-phosphorylates its own tyrosines. BOTH bands are radioactive. A alone: only A. A+C: only A radioactive (C has no tyrosines). B+C: nothing (B has no kinase, C has no tyrosines)."},
+{id:43,s:"C",t:"cAMP-PKA",q:"43. PKA siRNA reduces (does not eliminate) PKA. cAMP is added. Why does CREB phosphorylation increase but full ABP transcription does NOT reliably increase?",o:["cAMP directly phosphorylates CREB without PKA, but cannot activate the ABP promoter","Residual PKA activated by cAMP directly phosphorylates CREB; full ABP transcription requires the complete intact cascade which is compromised by PKA knockdown","cAMP activates a parallel pathway that phosphorylates CREB but blocks the ABP promoter","cAMP has no effect when PKA is knocked down by siRNA"],a:"B",e:"siRNA reduces PKA to ~30-50% normal level, not zero. Residual PKA is still activated by cAMP and directly phosphorylates CREB (a direct 1-step enzymatic event). But ABP transcription requires the FULL cascade to be intact for adequate signal amplification."},
+{id:44,s:"C",t:"GPCR",q:"44. Which GPCR statement is INCORRECT?",o:["GPCRs have seven membrane-spanning alpha-helices","GPCRs couple to trimeric G proteins with alpha, beta and gamma subunits","Galpha switches between active GTP-bound and inactive GDP-bound states","Active Galpha-GTP re-binds beta-gamma and together they activate membrane effectors"],a:"D",e:"Option D is WRONG. Active Galpha-GTP DISSOCIATES from beta-gamma — they go their separate ways and independently activate their own effectors. Galpha-GTP activates adenylyl cyclase or PLC. Free beta-gamma activates GIRK channels, PI3K, PLC-beta."},
+{id:45,s:"C",t:"cAMP-PKA",q:"45. Which mutation-related statement about cAMP-PKA-CREB is INCORRECT?\n(a) Loss of cAMP binding on PKA-R → gene expression inactivated.\n(b) Activating mutation in Gs GTP-domain → gene expression activated.\n(c) Preventing R subunit from binding C subunit → gene expression activated.\n(d) Mutation in CREB's PKA phosphorylation site → gene expression activated.",o:["Only (a)","(a) and (d)","Only (d)","(b) and (d)"],a:"C",e:"Only (d) is INCORRECT. Mutating CREB’s PKA phosphorylation site means CREB cannot be phosphorylated → gene expression is INACTIVATED, not activated. (a), (b), (c) are all correct logical consequences following the pathway."},
+{id:46,s:"C",t:"Wnt",q:"46. Dominant negative GSK3 is expressed in ventral Xenopus cells. Expected outcome?",o:["No effect — normal embryo forms","Embryo only has ventral structures","A second dorsal axis forms","Dorsal fate is suppressed"],a:"C",e:"Blocking GSK3 in ventral cells → beta-catenin accumulates in ventral cells → ventral cells adopt dorsal identity → second axis forms. The ventral side now has both ventral and dorsal characteristics."},
+{id:47,s:"C",t:"Hedgehog-TGF",q:"47. Activin gradient in Xenopus — which statements are correct?\n1. Beads without activin — no Xbra or goosecoid expression.\n2. Highest activin (nearest beads) — goosecoid induced (dorsal-most structures).\n3. Highest activin — Xbra induced (dorsal-most structures).\n4. Negligible activin (farthest) — Xbra activated; cells become blood/heart.\n5. Negligible activin — neither Xbra nor goosecoid; default fate = blood/heart.",o:["1, 2 and 3","2, 3 and 4","3, 4 and 5","1, 2 and 5"],a:"D",e:"Statements 3 and 4 are WRONG. Highest activin → GOOSECOID (not Xbra). Xbra is an INTERMEDIATE concentration response. Negligible activin → neither gene → default blood/heart fate. Statements 1, 2, 5 are correct."},
+{id:48,s:"C",t:"cAMP-PKA",q:"48. Which statement about PKA structure and activation is NOT correct?",o:["Inactive PKA is a tetramer of 2R and 2C subunits","Each R subunit blocks the active site of C subunit","Each R subunit has two cooperative cAMP binding sites","cAMP binding to R subunit strengthens R-C binding, activating the kinase"],a:"D",e:"Option D is wrong — cAMP causes DISSOCIATION of R from C (releases the catalytic subunit), not strengthening. This is the fundamental activation mechanism: cAMP → R released from C → free C subunit is active."},
+{id:49,s:"C",t:"Morphogen",q:"49. Morphogen gradient statements:\n(a) Morphogens are always transcription factors.\n(b) Morphogens are paracrine signals from one cell group to another.\n(c) Below threshold, cells can NEVER adopt another fate.\n(d) Morphogen gradients mediate conditional specification.\nWhich are correct?",o:["(a) and (b)","(b) and (d)","(c) and (d)","(a) and (c)"],a:"B",e:"(a) WRONG — most morphogens are secreted signalling molecules, not TFs. (b) CORRECT. (c) WRONG — NEVER is an absolute that makes this wrong. (d) CORRECT — conditional specification = fate determined by environment/neighbors."},
+{id:50,s:"C",t:"RTK",q:"50. Ras/MAPK cascade statements:\n(a) Grb2 binds phosphotyrosine on activated RTK via SH2 domain.\n(b) SOS acts as GEF — activates Ras by GDP→GTP exchange.\n(c) Ras-GTP directly phosphorylates MEK without any intermediate.\n(d) Active ERK translocates to nucleus and phosphorylates transcription factors.\nWhich are correct?",o:["(a) and (c)","(b) and (d)","(a), (b) and (d)","All of (a), (b), (c) and (d)"],a:"C",e:"(a) CORRECT — Grb2’s SH2 domain binds phosphotyrosine. (b) CORRECT — SOS is a GEF; catalyses GDP→GTP on Ras. (c) WRONG — Ras-GTP activates RAF, RAF phosphorylates MEK. Ras is NOT a kinase. (d) CORRECT — Active ERK dimerizes, translocates to nucleus, phosphorylates Elk-1, c-Fos."},
+{id:51,s:"C",t:"GPCR",q:"51. Galpha-q is knocked out. Cells stimulated with Gq-coupled GPCR ligand. Which effect is most directly abolished?",o:["Adenylyl cyclase activation and cAMP production","PLC-beta activation and IP3/DAG production","Gi activation and adenylyl cyclase inhibition","GIRK potassium channel opening via free beta-gamma"],a:"B",e:"Gq-alpha specifically activates PLC-beta → IP3 + DAG. Without Gq-alpha: PLC-beta is NOT activated → no IP3 → no Ca2+ release, no DAG → no PKC activation. Adenylyl cyclase is activated by Gs-alpha (not Gq). GIRK channels are activated by free beta-gamma."},
+{id:52,s:"C",t:"Wnt",q:"52. When Wnt IS present, which events occur?\n(a) Frizzled + LRP5/6 activated by Wnt.\n(b) Dsh inhibits APC/Axin/GSK3beta destruction complex.\n(c) Beta-catenin accumulates without phosphorylation.\n(d) Beta-catenin enters nucleus, co-activates TCF/LEF.\n(e) Beta-catenin is constitutively degraded after GSK3beta phosphorylation.",o:["(a), (b), (c) and (d)","(b), (d) and (e)","(a), (c) and (e)","(a), (b) and (e)"],a:"A",e:"(a)(b)(c)(d) CORRECT. (e) WRONG — constitutive degradation happens in Wnt-ABSENT state. With Wnt: Frizzled+LRP5/6 activated, Dsh inhibits destruction complex, beta-catenin accumulates, enters nucleus, activates Wnt target genes."},
+{id:53,s:"C",t:"JAK-STAT",q:"53. JAK-STAT pathway statements:\n(a) JAK kinases are cytosolic; cytokine receptors have no intrinsic kinase.\n(b) STATs are phosphorylated on tyrosine by JAKs.\n(c) Phosphorylated STATs remain cytoplasmic and activate transcription there.\n(d) SOCS proteins negatively regulate JAK-STAT signalling.\nWhich are correct?",o:["(a) and (b)","(b) and (c)","(a), (b) and (d)","All of (a), (b), (c) and (d)"],a:"C",e:"(a) CORRECT — cytokine receptors have NO intrinsic kinase; JAKs are separate cytoplasmic kinases. (b) CORRECT — JAKs transphosphorylate each other then phosphorylate STAT tyrosines. (c) WRONG — Phosphorylated STATs DIMERIZE and TRANSLOCATE TO NUCLEUS. (d) CORRECT — SOCS proteins provide negative feedback."},
+{id:54,s:"C",t:"Hedgehog-TGF",q:"54. TGF-beta/Activin SMAD pathway statements:\n(a) Activin binds Type II receptor which phosphorylates Type I receptor.\n(b) Type I receptor phosphorylates R-SMADs (SMAD2/3 for Activin).\n(c) SMAD4 (Co-SMAD) partners with phosphorylated R-SMADs.\n(d) SMAD6 and SMAD7 PROMOTE signalling by competing with SMAD4.\n(e) R-SMAD/SMAD4 complex enters nucleus to regulate transcription.\nWhich are correct?",o:["(a), (b) and (e)","(a), (b), (c) and (e)","(b), (c) and (d)","All five statements"],a:"B",e:"(a)(b)(c)(e) CORRECT. (d) WRONG — SMAD6 and SMAD7 are INHIBITORY SMADs (I-SMADs) that BLOCK signalling — they do NOT promote it."},
+{id:55,s:"C",t:"cAMP-PKA",q:"55. Dictyostelium adenylyl cyclase mutants:\n1. aca-deficient cells can aggregate when pulsed with external cAMP.\n2. acb-deficient: normal fruiting bodies, spores germinate in favourable conditions.\n3. acg-deficient: normal development, spores germinate inside the sorus.\n4. acg-deficient spores germinate regardless of osmotic conditions.\nWhich are correct?",o:["1 and 4","1 only","1 and 2","3 and 4"],a:"C",e:"Statement 1: CORRECT — ACA needed for cAMP relay; external pulses rescue aggregation. Statement 2: CORRECT — fruiting bodies form normally but spores germinate when conditions favourable. Statement 3: WRONG — acg mutants’ spores germinate INSIDE the sorus (premature). Statement 4: WRONG — ACG senses osmolarity to prevent premature germination."},
+{id:56,s:"C",t:"GPCR",q:"56. Beta-2 adrenergic receptor cells treated with isoproterenol, then pertussis toxin (permanently inactivates Gi-alpha). What happens to cAMP levels compared to isoproterenol alone?",o:["cAMP decreases because pertussis toxin blocks beta-2 signalling","cAMP increases further because Gi inhibition of adenylyl cyclase is now also removed","cAMP stays the same because effects cancel","cAMP oscillates because pertussis toxin activates cAMP phosphodiesterase"],a:"B",e:"Isoproterenol activates beta-2 (Gs) → cAMP rises. In normal cells, Gi also provides BASAL inhibition of adenylyl cyclase. When pertussis toxin permanently inactivates Gi-alpha: basal inhibitory tone removed → adenylyl cyclase even MORE active → cAMP rises FURTHER. Net effect: ADDITIVE increase in cAMP."},
+{id:57,s:"C",t:"Phototransduction",q:"57. cGMP in rod cells — which statements are correct?\n(a) In dark: high cGMP keeps cGMP-gated cation channels open (Na+/Ca2+ entry).\n(b) In dark: rod membrane is partially depolarized; glutamate continuously released.\n(c) Transducin-alpha activates cGMP phosphodiesterase, which degrades cGMP.\n(d) cGMP fall causes cation channel closure and rod hyperpolarization.\n(e) Hyperpolarization causes INCREASED glutamate release to bipolar cells.",o:["(a), (b), (c) and (d)","(b), (c), (d) and (e)","(a), (c), (d) and (e)","All five statements"],a:"A",e:"(a)(b)(c)(d) CORRECT. (e) WRONG — Hyperpolarization causes LESS (reduced) glutamate release, not more. This REDUCED glutamate is the actual visual signal to bipolar cells."},
+{id:58,s:"C",t:"Morphogen",q:"58. Mammalian early development:\n(a) Zygote is totipotent.\n(b) ICM cells are pluripotent; express Oct4, Nanog, Sox2.\n(c) Cdx2 specifies trophoblast and represses Oct4.\n(d) GSK3 inhibitor treatment promotes Wnt/beta-catenin signalling in ICM cells.\n(e) HIPPO/YAP/TEAD4 drives Cdx2 in outer morula cells.\nWhich combination is correct?",o:["(a), (b) and (c)","(b), (c) and (d)","(a), (b), (c) and (e)","All five statements"],a:"D",e:"ALL FIVE are correct. (a) Zygote totipotent. (b) ICM cells pluripotent with Oct4/Nanog/Sox2 network. (c) Cdx2 and Oct4 are mutually antagonistic; Cdx2 represses Oct4 in trophoblast. (d) GSK3 inhibitor prevents beta-catenin degradation → promotes Wnt signalling. (e) In morula, outer cells: HIPPO OFF → active YAP → TEAD4 → Cdx2 → trophoblast fate."},
+{id:59,s:"C",t:"RTK",q:"59. PI3K/Akt pathway statements:\n(a) Activated RTK recruits PI3K which converts PIP2 to PIP3.\n(b) PIP3 recruits PDK1 and Akt to plasma membrane via PH domains.\n(c) PTEN converts PIP3 back to PIP2 — tumor suppressor.\n(d) Active Akt phosphorylates and activates the TSC1/TSC2 complex, which activates mTOR.\n(e) mTOR promotes protein synthesis and cell growth.\nWhich are correct?",o:["(a), (b) and (c)","(a), (b), (c) and (e)","(b), (c), (d) and (e)","All five statements"],a:"B",e:"(a)(b)(c)(e) CORRECT. (d) WRONG — Active Akt PHOSPHORYLATES and INHIBITS TSC1/TSC2 (not activates). Akt→phospho-TSC2 (inactive) → Rheb-GTP accumulates → activates mTOR. TSC1/2 normally inhibits mTOR by inactivating Rheb."},
+{id:60,s:"C",t:"JAK-STAT",q:"60. Comparing Type I (IFN-alpha/beta) and Type II (IFN-gamma) interferon signalling:\n(a) Type I IFNs signal via IFNAR1+IFNAR2 using JAK1 and TYK2.\n(b) IFN-gamma signals via IFNGR1+IFNGR2 using JAK1 and JAK2.\n(c) Both Type I and Type II IFN activate the same STAT1+STAT2 heterodimer.\n(d) IFN-gamma activates STAT1 homodimer binding GAS elements.\n(e) SOCS proteins and phosphatases negatively regulate JAK-STAT signalling.\nWhich are correct?",o:["(a), (b) and (d)","(b), (c) and (e)","(a), (b), (d) and (e)","All five statements"],a:"C",e:"(a)(b)(d)(e) CORRECT. (c) WRONG — Type I IFN activates ISGF3 (STAT1+STAT2+IRF9) which binds ISRE. Type II IFN activates STAT1 HOMODIMER (GAF) which binds GAS. They are DIFFERENT STAT complexes."},
+];
+
+let sName="",sCode="",sStart=null,timerInt=null,secsLeft=DUR;
+let warnCnt=0,testEnded=false;
+let curSec="B",curIdx=0,qB=[],qC=[],ans={};
+
+// PROTECTION
+document.addEventListener("contextmenu",e=>e.preventDefault());
+document.addEventListener("selectstart",e=>{if(e.target.tagName!=="INPUT"&&e.target.tagName!=="TEXTAREA")e.preventDefault();});
+document.addEventListener("dragstart",e=>e.preventDefault());
+document.addEventListener("copy",e=>{e.preventDefault();try{e.clipboardData.setData("text","Content is protected — Spaceman Academy");}catch(_){}});
+document.addEventListener("mousedown",e=>{if(e.button===2)e.preventDefault();});
+document.addEventListener("touchstart",e=>{if(e.touches.length>1)e.preventDefault();},{passive:false});
+document.addEventListener("touchend",e=>{if(e.changedTouches.length>1)e.preventDefault();},{passive:false});
+document.addEventListener("keydown",e=>{
+  const ctrl=e.ctrlKey||e.metaKey;
+  if(["F12","F11","F10","F5"].includes(e.key))e.preventDefault();
+  if(ctrl&&["c","v","a","u","s","p","i","j"].includes(e.key.toLowerCase()))e.preventDefault();
+  if(ctrl&&e.shiftKey&&["s","S","4","3"].includes(e.key)){e.preventDefault();document.body.style.filter="blur(20px)";setTimeout(()=>{if(!document.hidden)document.body.style.filter="";},800);}
+  if(e.key==="PrintScreen"){e.preventDefault();document.body.style.filter="blur(25px)";try{navigator.clipboard.writeText("Screenshot blocked — Spaceman Academy");}catch(_){}setTimeout(()=>{if(!document.hidden)document.body.style.filter="";},1500);}
+});
+setInterval(()=>{
+  if(window.outerWidth-window.innerWidth>160||window.outerHeight-window.innerHeight>160){document.body.style.filter="blur(20px)";}
+  else if(document.body.style.filter==="blur(20px)"&&!document.hidden)document.body.style.filter="";
+},1000);
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden){document.body.style.filter="blur(20px)";if(isTestActive())triggerWarn("Tab switch detected");}
+  else document.body.style.filter="";
+});
+window.addEventListener("blur",()=>{if(!document.hidden){document.body.style.filter="blur(20px)";if(isTestActive())triggerWarn("Window focus lost");}});
+window.addEventListener("focus",()=>{if(!document.hidden)document.body.style.filter="";});
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&isTestActive())document.getElementById("ov-fs").classList.add("show");});
+
+function isTestActive(){return document.getElementById("scr-test").classList.contains("active")&&!testEnded;}
+function enterFS(){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{});closeOv("ov-fs");}
+
+let lastWarn=0;
+function triggerWarn(reason){
+  const now=Date.now();
+  if(now-lastWarn<2000)return;
+  lastWarn=now;
+  warnCnt++;
+  const wb=document.getElementById("warn-b");
+  wb.style.display="block";wb.textContent="⚠ "+warnCnt+" violation"+(warnCnt>1?"s":"");
+  document.getElementById("wt").textContent=reason;
+  document.getElementById("wp").textContent="Violation "+warnCnt+" recorded and reported to your instructor. Please stay on this page.";
+  document.getElementById("ov-warn").classList.add("show");
+}
+
+// SEEDED SHUFFLE
+function hashS(s){let h=0;for(let i=0;i<s.length;i++){h=(Math.imul(31,h)+s.charCodeAt(i))|0;}return Math.abs(h);}
+function seededRng(seed){let s=seed;return()=>{s=(s^s<<13)^(s>>7)^(s<<17);return(s>>>0)/0xFFFFFFFF;};}
+function shuffle(arr,seed){const a=[...arr];const r=seededRng(seed);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+// WATERMARK
+function buildWatermark(name){
+  document.body.setAttribute("data-student",name);
+  const wm=document.getElementById("wm-overlay");wm.innerHTML="";
+  const txt="SPACEMAN ACADEMY • "+name.toUpperCase()+" • CONFIDENTIAL • ";
+  for(let i=0;i<14;i++){const row=document.createElement("div");row.className="wm-row";row.textContent=txt.repeat(6);wm.appendChild(row);}
+}
+
+// START TEST
+function startTest(){
+  const name=document.getElementById("reg-name").value.trim();
+  const code=document.getElementById("reg-code").value.trim().toUpperCase();
+  const err=document.getElementById("reg-err");
+  err.style.display="none";
+  if(name.length<2){err.textContent="Please enter your full name.";err.style.display="block";return;}
+  if(!VALID_CODES.includes(code)){err.textContent="Invalid Test Code. Contact your instructor.";err.style.display="block";return;}
+  if(localStorage.getItem("sub_"+name.toLowerCase()+"_"+code)){showScr("locked");return;}
+  sName=name;sCode=code;sStart=new Date().toISOString();
+  const seed=hashS(name+code);
+  qB=shuffle(QS.filter(q=>q.s==="B"),seed);
+  qC=shuffle(QS.filter(q=>q.s==="C"),seed^0xABCD1234);
+  QS.forEach(q=>{ans[q.id]={sel:null,mk:false,vis:false};});
+  document.getElementById("sb-name").textContent=name;
+  document.getElementById("sb-code").textContent=code;
+  buildWatermark(name);
+  showScr("test");
+  switchSec("B");
+  startTimer();
+  document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{});
+}
+
+// TIMER
+function startTimer(){
+  renderTimer();
+  timerInt=setInterval(()=>{secsLeft--;renderTimer();if(secsLeft<=0){clearInterval(timerInt);timeUp();}},1000);
+}
+function renderTimer(){
+  const m=Math.floor(secsLeft/60),s=secsLeft%60;
+  const el=document.getElementById("timer");
+  el.textContent=pad(m)+":"+pad(s);
+  el.className="timer"+(secsLeft<300?" red":"");
+}
+function pad(n){return String(n).padStart(2,"0");}
+function timeUp(){if(testEnded)return;testEnded=true;document.getElementById("ov-end").classList.add("show");}
+
+// NAV
+function getQ(){return curSec==="B"?qB:qC;}
+function switchSec(s){
+  curSec=s;curIdx=0;
+  document.querySelectorAll(".tab").forEach((b,i)=>b.classList.toggle("active",["B","C"][i]===s));
+  renderQ();renderPal();
+}
+function nav(d){
+  const qs=getQ(),ni=curIdx+d;
+  if(ni<0){if(curSec==="C"){switchSec("B");curIdx=qB.length-1;}return;}
+  if(ni>=qs.length){if(curSec==="B")switchSec("C");return;}
+  curIdx=ni;renderQ();renderPal();
+}
+
+// RENDER QUESTION — 3 types per spec
+function renderQ(){
+  const qs=getQ();if(!qs.length)return;
+  const q=qs[curIdx];
+  ans[q.id].vis=true;
+  const gn=curSec==="B"?curIdx+1:curIdx+21;
+  const secLabel=curSec==="B"?"Part B (Q1–20)":"Part C (Q21–40)";
+  document.getElementById("qnum").textContent="Q"+gn+" of "+(curSec==="B"?"20":"40");
+  document.getElementById("qtopic").textContent=q.t;
+  document.getElementById("qmark").textContent=curSec==="C"?"+4 / −1":"+2 / −0.5";
+  document.getElementById("q-inline-num").textContent="Q"+gn+" • "+secLabel;
+
+  // Strip leading number
+  const rawQ=q.q.replace(/^\d+\.\s*/,"");
+  const lines=rawQ.split("\n").map(l=>l.trim()).filter(Boolean);
+  const stem=lines[0];
+  const rest=lines.slice(1);
+  const restJoined=rest.join(" ");
+
+  // Type detection
+  const hasRomanNum=/\(i{1,3}\)|\(iv\)|\(v\)/i.test(restJoined);
+  const hasLetterAndNum=/\([abcd]\).*\([1234]\)/i.test(restJoined)||/\([1234]\).*\([abcd]\)/i.test(restJoined);
+  const hasTwoLines=rest.length>=2;
+  const line1HasLetters=hasTwoLines&&/\([abcd]\)/.test(rest[0]);
+  const line2HasNumbers=hasTwoLines&&/^\d\./.test(rest[1]?rest[1].trim():"");
+  const isTwoLineMatch=line1HasLetters&&line2HasNumbers;
+  const isMatchTable=hasRomanNum||hasLetterAndNum||isTwoLineMatch;
+  const isMultiStatement=!isMatchTable&&rest.length>0&&(/^\([abcde1-5]\)/.test(rest[0])||/^\d\./.test(rest[0])||rest.length>=2);
+
+  const stmtEl=document.getElementById("q-statement");
+  stmtEl.innerHTML="";
+
+  if(isMatchTable){
+    // Stem
+    const sp=document.createElement("p");
+    sp.style.cssText="font-size:15.5px;font-weight:600;line-height:1.85;color:var(--text);margin-bottom:14px";
+    sp.textContent=stem;stmtEl.appendChild(sp);
+    // Build table
+    let col1=[],col2=[];
+    const hdr1=stem.toLowerCase().includes("ligand")?"Ligands":"Column A";
+    const hdr2=stem.toLowerCase().includes("ligand")?"Receptor Classes":"Column B";
+    if(isTwoLineMatch){
+      col1=rest[0].split(";").map(x=>x.trim()).filter(Boolean);
+      col2=rest[1].split(";").map(x=>x.trim()).filter(Boolean);
+    } else if(hasRomanNum){
+      restJoined.split(";").forEach(part=>{
+        const m=part.match(/(\(i{1,3}v?\)|[ivx]+\))\s*(.*?)\s*—\s*(\([a-d]\))\s*(.*)/i);
+        if(m){col1.push(m[1]+" "+m[2].trim());col2.push(m[3]+" "+m[4].trim());}
+        else{const halves=part.split("—");if(halves.length===2){col1.push(halves[0].trim());col2.push(halves[1].trim());}}
+      });
+    } else {
+      const parts=restJoined.split(";").map(p=>p.trim()).filter(Boolean);
+      parts.forEach(p=>{const halves=p.split("—");if(halves.length===2){col1.push(halves[0].trim());col2.push(halves[1].trim());}else col1.push(p);});
+    }
+    const tbl=document.createElement("div");tbl.className="mtable";
+    const hdrDiv=document.createElement("div");hdrDiv.className="mtable-hdr";
+    hdrDiv.innerHTML='<div class="mtable-h">'+hdr1+'</div><div class="mtable-h">'+hdr2+'</div>';
+    tbl.appendChild(hdrDiv);
+    const maxR=Math.max(col1.length,col2.length);
+    for(let i=0;i<maxR;i++){
+      const row=document.createElement("div");row.className="mtable-row";
+      // parse key from col1[i]
+      const c1=col1[i]||"";const c2=col2[i]||"";
+      const km1=c1.match(/^(\([a-z0-9ivx]+\)|\d\.)\s*(.*)/i);
+      const km2=c2.match(/^(\([a-z0-9ivx]+\)|\d\.)\s*(.*)/i);
+      row.innerHTML='<div class="mtable-c">'+(km1?'<span class="mtable-key">'+km1[1]+'</span>'+km1[2]:c1)+'</div>'
+        +'<div class="mtable-c">'+(km2?'<span class="mtable-key">'+km2[1]+'</span>'+km2[2]:c2)+'</div>';
+      tbl.appendChild(row);
+    }
+    stmtEl.appendChild(tbl);
+  } else if(isMultiStatement){
+    // Stem
+    const sp=document.createElement("p");
+    sp.style.cssText="font-size:15.5px;font-weight:600;line-height:1.85;color:var(--text)";
+    sp.textContent=stem;stmtEl.appendChild(sp);
+    // Statement box
+    const sbox=document.createElement("div");sbox.className="sbox";
+    rest.forEach(line=>{
+      const row=document.createElement("div");row.className="sbox-row";
+      const lm=line.match(/^(\([abcde1-5]\)|[1-5]\.)\s*([\s\S]*)/);
+      if(lm){
+        row.innerHTML='<span class="sbox-key">'+lm[1]+'</span><span>'+lm[2]+'</span>';
+      } else {
+        row.textContent=line;
+      }
+      sbox.appendChild(row);
+    });
+    stmtEl.appendChild(sbox);
+  } else {
+    // Plain question
+    const p=document.createElement("p");
+    p.style.cssText="font-size:15.5px;font-weight:600;line-height:1.85;color:var(--text)";
+    p.innerHTML=rawQ.replace(/\n/g,"<br>");
+    stmtEl.appendChild(p);
+  }
+
+  // Options
+  const ol=document.getElementById("opt-list");ol.innerHTML="";
+  ["A","B","C","D"].forEach((l,i)=>{
+    const div=document.createElement("div");
+    div.className="opt-item"+(ans[q.id].sel===l?" sel":"");
+    const let_=document.createElement("span");let_.className="let";let_.textContent=l+".";
+    const txt=document.createElement("span");txt.className="txt";txt.textContent=q.o[i];
+    div.appendChild(let_);div.appendChild(txt);
+    div.onclick=()=>{ans[q.id].sel=l;ans[q.id].mk=false;renderQ();renderPal();};
+    ol.appendChild(div);
+  });
+  updateStats();
+  // scroll top
+  const qs2=document.querySelector(".q-scroll");if(qs2)qs2.scrollTop=0;
+  window.scrollTo&&window.scrollTo(0,0);
+}
+
+function clearR(){const q=getQ()[curIdx];if(q){ans[q.id].sel=null;ans[q.id].mk=false;renderQ();renderPal();}}
+function markR(){const q=getQ()[curIdx];if(q){ans[q.id].mk=!ans[q.id].mk;renderQ();renderPal();}}
+
+// PALETTE
+function renderPal(){
+  const c=document.getElementById("pal");if(!c)return;c.innerHTML="";
+  [{label:"Part B — Q1–20",qs:qB,s:"B"},{label:"Part C — Q21–40",qs:qC,s:"C"}].forEach(sec=>{
+    const t=document.createElement("div");t.className="pt";t.textContent=sec.label;c.appendChild(t);
+    const g=document.createElement("div");g.className="pg";
+    sec.qs.forEach((q,i)=>{
+      const a=ans[q.id];
+      let cl="pb";
+      if(a.mk)cl+=" mk";else if(a.sel)cl+=" an";else if(a.vis)cl+=" sk";
+      if(curSec===sec.s&&curIdx===i)cl+=" cur";
+      const b=document.createElement("button");b.className=cl;
+      b.textContent=sec.s==="B"?i+1:i+21;
+      b.onclick=()=>{switchSec(sec.s);curIdx=i;renderQ();renderPal();};
+      g.appendChild(b);
+    });
+    c.appendChild(g);
+  });
+  updateStats();
+}
+
+function updateStats(){
+  let an=0,mk=0;
+  Object.values(ans).forEach(a=>{if(a.sel)an++;if(a.mk)mk++;});
+  const sa=document.getElementById("st-a"),sm=document.getElementById("st-m"),su=document.getElementById("st-u");
+  if(sa)sa.textContent=an;if(sm)sm.textContent=mk;if(su)su.textContent=40-an;
+}
+
+// SUBMIT
+function confirmSub(){
+  let un=0;Object.values(ans).forEach(a=>{if(!a.sel)un++;});
+  document.getElementById("sub-txt").textContent="You have "+un+" unanswered question"+(un!==1?"s":"")+". Once submitted, this cannot be retaken.";
+  document.getElementById("ov-sub").classList.add("show");
+}
+function doSubmit(){
+  clearInterval(timerInt);testEnded=true;
+  closeOv("ov-sub");closeOv("ov-end");closeOv("ov-warn");
+  localStorage.setItem("sub_"+sName.toLowerCase()+"_"+sCode,"1");
+  doFinalSubmit();
+}
+function doFinalSubmit(){
+  const subTime=new Date().toISOString();
+  const taken=DUR-secsLeft;
+  const timeTaken=pad(Math.floor(taken/60))+"m "+pad(taken%60)+"s";
+  let tot=0,cor=0,wrg=0,una=0;
+  const ss={B:{cor:0,wrg:0,sc:0},C:{cor:0,wrg:0,sc:0}};
+  const ts={};
+  QS.forEach(q=>{
+    const a=ans[q.id];const mr=q.s==="C"?4:2,mw=q.s==="C"?-1:-0.5;
+    if(!ts[q.t])ts[q.t]={total:0,att:0,cor:0};ts[q.t].total++;
+    if(!a.sel){una++;}
+    else if(a.sel===q.a){cor++;tot+=mr;ss[q.s].cor++;ss[q.s].sc+=mr;ts[q.t].att++;ts[q.t].cor++;}
+    else{wrg++;tot+=mw;ss[q.s].wrg++;ss[q.s].sc+=mw;ts[q.t].att++;}
+  });
+  const payload={
+    name:sName,
+    testCode:sCode,
+    startTime:sStart,
+    submitTime:subTime,
+    timeTaken:timeTaken,
+    totalScore:tot,
+    correct:cor,
+    wrong:wrg,
+    unattempted:una,
+    violations:warnCnt,
+    partB:{correct:ss.B.cor,wrong:ss.B.wrg,score:ss.B.sc},
+    partC:{correct:ss.C.cor,wrong:ss.C.wrg,score:ss.C.sc}
+  };
+  // Google Apps Script requires no-cors mode
+  // Data sent as text/plain to avoid CORS preflight block
+  fetch(GSHEET_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain" },
+    body: JSON.stringify(payload)
+  }).catch(err => console.error("Sheet submit error:", err));
+  showResults(payload,ss,ts,timeTaken,tot);
+}
+
+function showResults(p,ss,ts,timeTaken,tot){
+  showScr("results");
+  document.getElementById("r-sc").textContent=Math.max(0,tot).toFixed(1);
+  document.getElementById("r-pct").textContent=Math.max(0,tot/200*100).toFixed(1)+"%";
+  document.getElementById("r-c").textContent=p.correct;
+  document.getElementById("r-w").textContent=p.wrong;
+  document.getElementById("r-u").textContent=p.unattempted;
+  document.getElementById("r-t").textContent=timeTaken;
+  const bd=document.getElementById("r-badge");
+  if(tot>=121)bd.innerHTML='<div class="badge b-jrf">&#127942; JRF Zone</div>';
+  else if(tot>=107)bd.innerHTML='<div class="badge b-ls">&#9989; LS Zone</div>';
+  else bd.innerHTML='<div class="badge b-push">&#128218; Keep Pushing</div>';
+  const sb=document.getElementById("r-sec");sb.innerHTML="";
+  [{sec:"B",label:"Q1–20"},{sec:"C",label:"Q21–40"}].forEach(({sec,label})=>{
+    const un=20-ss[sec].cor-ss[sec].wrg;
+    const tr=document.createElement("tr");
+    tr.innerHTML='<td><strong>Part '+sec+' ('+label+')</strong></td><td>20</td>'
+      +'<td style="color:var(--green)">'+ss[sec].cor+'</td>'
+      +'<td style="color:var(--red)">'+ss[sec].wrg+'</td>'
+      +'<td style="color:var(--muted)">'+un+'</td>'
+      +'<td style="font-family:var(--mono);font-weight:600">'+ss[sec].sc.toFixed(1)+'</td>';
+    sb.appendChild(tr);
+  });
+  const tb=document.getElementById("r-top");tb.innerHTML="";
+  Object.entries(ts).forEach(([topic,v])=>{
+    const acc=v.att?Math.round(v.cor/v.att*100):0;
+    const tr=document.createElement("tr");
+    tr.innerHTML='<td>'+topic+'</td><td>'+v.att+'/'+v.total+'</td>'
+      +'<td style="color:var(--green)">'+v.cor+'</td><td>'+acc+'%</td>';
+    tb.appendChild(tr);
+  });
+  const pct=Math.min(100,Math.max(0,tot/200*100));
+  setTimeout(()=>{document.getElementById("ct-fill").style.width=pct+"%";},100);
+  document.getElementById("r-cut").textContent=tot>=121
+    ?"Your score ("+tot.toFixed(1)+") is in the JRF Zone — above JRF cutoff of 121."
+    :tot>=107?"Your score ("+tot.toFixed(1)+") is in the LS Zone — above LS cutoff but below JRF cutoff."
+    :"Your score ("+tot.toFixed(1)+") is below the LS cutoff (107). Focus on weak topics.";
+  buildExplanations();
+}
+
+function buildExplanations(){
+  const el=document.getElementById("exp-list");el.innerHTML="";
+  [...qB,...qC].forEach(q=>{
+    const a=ans[q.id];
+    const gn=q.s==="B"?qB.indexOf(q)+1:qC.indexOf(q)+21;
+    const div=document.createElement("div");div.className="exp-q";
+    const head=document.createElement("div");head.className="exp-head";
+    const num=document.createElement("div");num.className="exp-qn";num.textContent="Q"+gn;
+    const shortQ=q.q.replace(/^\d+\.\s*/,"").split("\n")[0].substring(0,80)+(q.q.length>80?"...":"");
+    const qt=document.createElement("div");qt.className="exp-qt";qt.textContent=shortQ;
+    const badge=document.createElement("div");
+    if(!a.sel){badge.className="exp-badge sk";badge.textContent="Not Attempted";}
+    else if(a.sel===q.a){badge.className="exp-badge ok";badge.textContent="Correct ("+a.sel+")";}
+    else{badge.className="exp-badge wr";badge.textContent="Wrong – Marked: "+a.sel+", Ans: "+q.a;}
+    head.appendChild(num);head.appendChild(qt);head.appendChild(badge);
+    const body=document.createElement("div");body.className="exp-body";
+    const ansLine=document.createElement("div");ansLine.className="exp-ans";
+    ansLine.textContent="Correct Answer: "+q.a+" — "+q.o[["A","B","C","D"].indexOf(q.a)];
+    const expTxt=document.createElement("div");expTxt.className="exp-txt";expTxt.textContent=q.e||"";
+    body.appendChild(ansLine);body.appendChild(expTxt);
+    head.onclick=()=>body.classList.toggle("open");
+    div.appendChild(head);div.appendChild(body);
+    el.appendChild(div);
+  });
+}
+
+function showScr(n){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));document.getElementById("scr-"+n).classList.add("active");}
+function closeOv(id){document.getElementById(id).classList.remove("show");}
+
+(function(){showScr("reg");})();
+</script>
+<!--
+GOOGLE APPS SCRIPT (paste at script.google.com):
+function doPost(e){
+  try{
+    var d=JSON.parse(e.postData.contents);
+    var sh=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    if(sh.getLastRow()===0){sh.appendRow(["Time","Name","Code","Start","Submit","Duration","Score","Correct","Wrong","Unattempted","Violations","B_Cor","B_Wrg","B_Score","C_Cor","C_Wrg","C_Score"]);}
+    sh.appendRow([new Date().toISOString(),d.name,d.testCode,d.startTime,d.submitTime,d.timeTaken,
+      d.totalScore,d.correct,d.wrong,d.unattempted,d.violations,
+      d.partB.correct,d.partB.wrong,d.partB.score,
+      d.partC.correct,d.partC.wrong,d.partC.score]);
+    return ContentService.createTextOutput("OK");
+  }catch(err){return ContentService.createTextOutput("Error: "+err.message);}
+}
+-->
+</body>
+</html>
